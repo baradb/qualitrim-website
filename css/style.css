@@ -6,17 +6,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap");
 
 :root {
-  /* cool drafting-white ground, not warm cream */
-  --paper: #eef0ef;
-  --paper-2: #e3e6e6;
-  --ink: #10202f;
-  --ink-soft: #41505e;
-  --blue: #244a72;
-  --blue-200: #8fb0d2;
-  --line: #c9cfd0;
-  /* darker so paper-on-amber text clears 4.5:1 */
-  --amber: #9c4a16;
-  --amber-ink: #7a3a10;
+  /* palette derived from the Qualitrim logo:
+     brick-red (primary), gold, steel-blue, gray, on a warm light ground */
+  --paper: #f6f6f4;
+  --paper-2: #eaeae6;
+  --ink: #2b2622;         /* warm near-black, from the logo's gray/ink */
+  --ink-soft: #595048;
+  /* brick-red is the brand + action colour. Darkened so paper text clears 4.5:1 */
+  --brick: #8f3327;
+  --brick-ink: #6f271d;
+  --brick-bright: #a83c2e; /* logo red, for non-text accents */
+  --gold: #e3b43f;         /* logo gold, decorative only (fails as text on light) */
+  --gold-ink: #8a6410;     /* readable gold for text on light */
+  --steel-label: #435563;  /* readable steel for labels/text on light */
+  --steel-200: #aec2cf;    /* light steel for labels on dark */
+  --line: #d8d6ce;
+
+  /* legacy aliases kept so existing rules keep working */
+  --blue: #435563;
+  --blue-200: #aec2cf;
+  --amber: #8f3327;
+  --amber-ink: #6f271d;
 
   --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-body: "Hanken Grotesk", system-ui, sans-serif;
@@ -133,7 +143,8 @@ p { text-wrap: pretty; }
   backdrop-filter: blur(6px);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
-.brand { display: flex; align-items: baseline; gap: 0.5rem; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+.brand img { height: 2.1rem; width: auto; display: block; }
 .brand-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
 .nav-desktop { display: none; align-items: center; gap: 1.75rem; }
 .nav-desktop a { font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); }
@@ -166,7 +177,7 @@ p { text-wrap: pretty; }
 .scope-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--ink); color: var(--paper); }
 .scope-strip .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 2rem; padding-block: 1rem; }
 .scope-strip span { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.03em; color: color-mix(in srgb, var(--paper) 80%, transparent); }
-.scope-strip .dot { width: 0.28rem; height: 0.28rem; border-radius: 999px; background: var(--amber); }
+.scope-strip .dot { width: 0.28rem; height: 0.28rem; border-radius: 999px; background: var(--gold); }
 
 /* headings */
 .h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; color: var(--ink); }
@@ -214,7 +225,7 @@ p { text-wrap: pretty; }
 .process .steps { display: grid; gap: 2.5rem; margin-top: 3rem; }
 .process .steps h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; margin-top: 1.25rem; }
 .process .steps p { margin-top: 0.5rem; font-size: 0.9rem; color: color-mix(in srgb, var(--paper) 70%, transparent); }
-.process .draw-rule { height: 1px; width: 100%; background: var(--blue-200); transform-origin: left; }
+.process .draw-rule { height: 1px; width: 100%; background: var(--gold); transform-origin: left; }
 
 /* how-we-work list */
 .how-list { margin-top: 1.5rem; display: grid; gap: 1.25rem; }

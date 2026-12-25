@@ -48,10 +48,13 @@ evaluating finished-work photos before deciding to reach out.
 ## Brand Commitments
 
 - Name: Qualitrim Carpentry Inc.
-- Location/service area: Toronto / GTA.
+- Location/service area: Toronto / GTA (listing near Richmond Hill).
 - Instagram: @qualitrim.
-- All other content (photos, copy, phone, email, testimonials) is PLACEHOLDER
-  and must be supplied by the owner.
+- Email: qualitrim.ca@gmail.com (confirmed).
+- Logo: `assets/logo.jpg` — brick-red "QUALITRIM" + gray "Carpentry" over a
+  tilted diamond of brick-red, steel-blue, and a gold saw-blade shape.
+- Brand palette (from logo): brick-red (primary/action), gold, steel-blue, gray.
+- Phone and street address: not yet supplied; phone is a PLACEHOLDER on site.
 
 ## Evidence on Hand
 

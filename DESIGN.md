@@ -17,15 +17,16 @@ redirect.]
 
 ## Color strategy
 
-Restrained. Paper-white ground, drafting ink as the structural color, one warm
-accent reserved for action.
+Restrained, keyed to the Qualitrim logo. Warm light ground, brick-red as the
+brand and action color, gold and steel-blue as supporting accents, gray/ink
+for text.
 
-- `--paper`  #F7F5F0  — warm off-white "drafting paper" ground
-- `--ink`    #14243A  — deep drafting blue-black, text and lines
-- `--blue`   #2C4A6E  — drafting blue, rules/grid/secondary
-- `--line`   #D7D2C6  — faint grid and hairline rules
-- `--amber`  #C06B2B  — warm wood/CTA accent (used sparingly, for action)
-- `--amber-ink` #8A4A1C — accent text/hover
+- `--paper`  #f4f1ec — warm light ground
+- `--ink`    #2b2622 — warm near-black (text)
+- `--brick`  #8f3327 — brand + action (buttons, links); darkened for contrast
+- `--gold`   #e3b43f — decorative accent (scope dots, drawn rules)
+- `--steel`  #5f7585 — muted steel-blue accent
+- `--line`   #d6cfc3 — hairline rules and grid
 
 ## Type
 

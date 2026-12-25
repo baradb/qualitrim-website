@@ -7,7 +7,7 @@
    ============================================================ */
 
 const SITE = {
-  email: "hello@qualitrim.example", // PLACEHOLDER
+  email: "qualitrim.ca@gmail.com", // PLACEHOLDER
   // PLACEHOLDER — paste a Formspree ("https://formspree.io/f/xxxx") or
   // Netlify form endpoint. Empty = form shows a demo confirmation only.
   quoteFormEndpoint: "",
