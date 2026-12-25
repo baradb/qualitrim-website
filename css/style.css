@@ -54,6 +54,12 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+/* faint paper grain so the ground reads as a material, not flat fill */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  opacity: 0.28;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+}
 p { text-wrap: pretty; }
 
 /* -------- browser surfaces themed from palette -------- */
@@ -143,12 +149,24 @@ p { text-wrap: pretty; }
   backdrop-filter: blur(6px);
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
+.site-header .header-inner { height: 4.75rem; }
 .brand { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
-.brand img { height: 2.1rem; width: auto; display: block; }
+.brand img { height: 3.4rem; width: auto; display: block; }
 .brand-name { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); }
 .nav-desktop { display: none; align-items: center; gap: 1.75rem; }
-.nav-desktop a { font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); }
-.nav-desktop a:hover, .nav-desktop a[aria-current="page"] { color: var(--ink); }
+.nav-desktop a {
+  position: relative; font-family: var(--font-mono); font-size: 0.8rem;
+  font-weight: 500; letter-spacing: 0.02em; color: var(--ink-soft);
+  padding-bottom: 0.15rem;
+}
+.nav-desktop a::before {
+  content: ""; position: absolute; left: 0; bottom: 0; height: 2px; width: 0;
+  background: var(--brick); transition: width 0.3s cubic-bezier(0.22,1,0.36,1);
+}
+.nav-desktop a:hover { color: var(--ink); }
+.nav-desktop a:hover::before { width: 100%; }
+.nav-desktop a[aria-current="page"] { color: var(--brick); }
+.nav-desktop a[aria-current="page"]::before { width: 100%; }
 .header-actions { display: flex; align-items: center; gap: 0.75rem; }
 .menu-btn { background: none; border: 0; padding: 0.25rem; display: inline-flex; }
 .menu-btn svg { width: 1.5rem; height: 1.5rem; }
@@ -181,6 +199,14 @@ p { text-wrap: pretty; }
 
 /* headings */
 .h2 { font-family: var(--font-display); font-size: clamp(1.9rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.02; color: var(--ink); }
+/* drafting-marked heading: a short brick rule the eye reads as a callout tick,
+   drawn on scroll. Carries structure without a kicker label. */
+.h2-marked { position: relative; padding-left: 1.1rem; }
+.h2-marked::before {
+  content: ""; position: absolute; left: 0; top: 0.1em; bottom: 0.1em;
+  width: 4px; background: var(--brick);
+}
+.h2-marked .accent { color: var(--brick); }
 .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
 
 /* intro + stats */
@@ -215,7 +241,7 @@ p { text-wrap: pretty; }
 
 /* filter bar */
 .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.filter-btn { border: 1px solid var(--line); background: transparent; padding: 0.4rem 1rem; font-size: 0.875rem; font-weight: 500; color: var(--ink-soft); transition: all 0.15s; }
+.filter-btn { border: 1px solid var(--line); background: transparent; padding: 0.4rem 1rem; font-size: 0.875rem; font-weight: 600; color: var(--ink); transition: all 0.15s; }
 .filter-btn:hover { border-color: var(--ink); }
 .filter-btn[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .empty-note { padding-block: 4rem; text-align: center; color: var(--ink-soft); }
@@ -256,7 +282,7 @@ p { text-wrap: pretty; }
 fieldset { border: 0; padding: 0; }
 legend { margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; color: var(--ink); padding: 0; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.chip { cursor: pointer; border: 1px solid var(--line); padding: 0.4rem 0.75rem; font-size: 0.875rem; color: var(--ink-soft); transition: all 0.15s; }
+.chip { cursor: pointer; border: 1px solid var(--line); padding: 0.4rem 0.75rem; font-size: 0.875rem; color: var(--ink); transition: all 0.15s; }
 .chip:has(:checked) { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 .optional { color: var(--ink-soft); }
 .spinner { animation: spin 0.8s linear infinite; }
