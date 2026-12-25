@@ -1,0 +1,31 @@
+---
+// A drawn moulding-profile cross-section, used as a recurring motif / divider.
+// variant changes the profile curve so dividers don't all look identical.
+interface Props {
+  variant?: 1 | 2 | 3;
+  class?: string;
+}
+const { variant = 1, class: className = "" } = Astro.props;
+
+const profiles: Record<number, string> = {
+  1: "M0 48 L0 10 Q0 0 10 0 L30 0 Q40 0 40 10 Q40 24 54 24 Q72 24 72 40 L72 48 Z",
+  2: "M0 48 L0 0 L18 0 Q26 0 26 8 Q26 20 38 20 Q50 20 50 32 Q50 44 64 44 L80 44 L80 48 Z",
+  3: "M0 48 L0 14 Q0 6 8 6 L20 6 L20 0 L34 0 L34 12 Q34 22 46 22 Q60 22 60 36 L60 48 Z",
+};
+---
+
+<svg
+  class={className}
+  viewBox="0 0 80 48"
+  fill="none"
+  aria-hidden="true"
+  preserveAspectRatio="none"
+>
+  <path
+    d={profiles[variant]}
+    stroke="currentColor"
+    stroke-width="1.25"
+    vector-effect="non-scaling-stroke"
+    fill="none"
+  />
+</svg>

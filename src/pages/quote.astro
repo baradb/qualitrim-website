@@ -1,0 +1,227 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { site, services } from "../data/site";
+const hasEndpoint = site.quoteFormEndpoint.trim().length > 0;
+---
+
+<Layout title="Get a quote — Qualitrim Carpentry">
+  <section class="border-b border-line">
+    <div class="relative overflow-hidden">
+      <div class="drafting-grid pointer-events-none absolute inset-0 opacity-40"></div>
+      <div class="relative mx-auto max-w-6xl px-5 pt-16 pb-12 md:pt-20">
+        <p class="dim mb-5">Free, no obligation</p>
+        <h1 class="display max-w-3xl text-[clamp(2.4rem,6vw,4.25rem)] font-extrabold text-ink">
+          Request a quote.
+        </h1>
+        <p class="mt-5 max-w-lg leading-relaxed text-ink-soft">
+          Tell us about the space. A few photos and rough dimensions are enough
+          to get a written quote back to you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-[1.2fr_0.8fr] md:gap-16">
+    <!-- FORM -->
+    <div>
+      {!hasEndpoint && (
+        <div class="mb-8 border border-amber/50 bg-amber/10 p-4 text-sm text-amber-ink">
+          <strong class="font-semibold">Setup note (remove before launch):</strong>
+          no form endpoint is set yet. Add one in <code class="font-mono">src/data/site.ts</code>
+          (<code class="font-mono">quoteFormEndpoint</code>) from Formspree or Netlify Forms.
+          Until then, submitting shows the demo confirmation without sending.
+        </div>
+      )}
+
+      <form
+        id="quote-form"
+        class="space-y-6"
+        action={hasEndpoint ? site.quoteFormEndpoint : undefined}
+        method="POST"
+        novalidate
+      >
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="name" class="mb-1.5 block text-sm font-medium text-ink">Name</label>
+            <input id="name" name="name" type="text" required autocomplete="name"
+              class="w-full border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft focus:border-ink" />
+            <p class="err dim mt-1 text-amber-ink" data-for="name" hidden>Please add your name.</p>
+          </div>
+          <div>
+            <label for="email" class="mb-1.5 block text-sm font-medium text-ink">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email"
+              class="w-full border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft focus:border-ink" />
+            <p class="err dim mt-1 text-amber-ink" data-for="email" hidden>Enter a valid email.</p>
+          </div>
+        </div>
+
+        <div class="grid gap-6 sm:grid-cols-2">
+          <div>
+            <label for="phone" class="mb-1.5 block text-sm font-medium text-ink">Phone <span class="text-ink-soft">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel"
+              class="w-full border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft focus:border-ink" />
+          </div>
+          <div>
+            <label for="location" class="mb-1.5 block text-sm font-medium text-ink">Project location</label>
+            <input id="location" name="location" type="text" placeholder="City / neighbourhood"
+              class="w-full border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft focus:border-ink" />
+          </div>
+        </div>
+
+        <fieldset>
+          <legend class="mb-2 text-sm font-medium text-ink">What do you need? <span class="text-ink-soft">(pick any)</span></legend>
+          <div class="flex flex-wrap gap-2">
+            {services.map((s) => (
+              <label class="cursor-pointer border border-line px-3 py-1.5 text-sm text-ink-soft transition-colors has-[:checked]:border-ink has-[:checked]:bg-ink has-[:checked]:text-paper">
+                <input type="checkbox" name="services" value={s.title} class="sr-only" />
+                {s.title}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div>
+          <label for="details" class="mb-1.5 block text-sm font-medium text-ink">Project details</label>
+          <textarea id="details" name="details" rows="5" required
+            placeholder="Room, rough dimensions, the look you're after, timeline…"
+            class="w-full resize-y border border-line bg-paper px-3.5 py-2.5 text-ink placeholder:text-ink-soft focus:border-ink"></textarea>
+          <p class="err dim mt-1 text-amber-ink" data-for="details" hidden>Tell us a little about the project.</p>
+        </div>
+
+        <!-- honeypot -->
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+        <button
+          type="submit"
+          class="group inline-flex items-center gap-2 bg-amber px-7 py-3.5 font-semibold text-paper transition-colors hover:bg-amber-ink disabled:opacity-60"
+        >
+          <span class="btn-label">Send request</span>
+          <svg class="spinner hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.3" />
+            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- success -->
+      <div id="quote-success" hidden class="border border-line bg-paper-2 p-8">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-ink text-paper">
+          <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <h2 class="display mt-5 text-2xl font-bold text-ink">Request received.</h2>
+        <p id="success-note" class="mt-2 max-w-md leading-relaxed text-ink-soft">
+          Thanks — we'll get back to you with next steps. In the meantime, feel
+          free to send photos to <a class="link-underline text-ink" href={`mailto:${site.email}`}>{site.email}</a>.
+        </p>
+      </div>
+
+      <!-- error -->
+      <div id="quote-error" hidden class="mt-6 border border-amber/50 bg-amber/10 p-4 text-sm text-amber-ink">
+        Something went wrong sending the form. Please email us at
+        <a class="link-underline font-medium" href={`mailto:${site.email}`}>{site.email}</a>.
+      </div>
+    </div>
+
+    <!-- SIDE: direct contact -->
+    <aside class="h-fit border border-line bg-paper-2 p-7">
+      <h2 class="display text-xl font-bold text-ink">Rather talk directly?</h2>
+      <dl class="mt-5 space-y-4 text-sm">
+        <div>
+          <dt class="dim">Phone</dt>
+          <dd class="mt-0.5"><a class="link-underline text-ink" href={`tel:${site.phone.replace(/[^0-9+]/g, "")}`}>{site.phone}</a></dd>
+        </div>
+        <div>
+          <dt class="dim">Email</dt>
+          <dd class="mt-0.5"><a class="link-underline text-ink" href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div>
+          <dt class="dim">Instagram</dt>
+          <dd class="mt-0.5"><a class="link-underline text-ink" href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a></dd>
+        </div>
+        <div>
+          <dt class="dim">Service area</dt>
+          <dd class="mt-0.5 text-ink-soft">{site.serviceArea}</dd>
+        </div>
+      </dl>
+      <div class="sheet-rule mt-6 pt-5 dim">Typical reply within a couple of business days.</div>
+    </aside>
+  </section>
+</Layout>
+
+<script define:vars={{ hasEndpoint }}>
+  const form = document.getElementById("quote-form");
+  const success = document.getElementById("quote-success");
+  const errorBox = document.getElementById("quote-error");
+  const btn = form?.querySelector('button[type="submit"]');
+  const label = form?.querySelector(".btn-label");
+  const spinner = form?.querySelector(".spinner");
+
+  function setError(name, show) {
+    const el = form?.querySelector(`.err[data-for="${name}"]`);
+    const field = form?.querySelector(`[name="${name}"]`);
+    if (el) el.hidden = !show;
+    if (field) field.setAttribute("aria-invalid", show ? "true" : "false");
+  }
+
+  function validate() {
+    let ok = true;
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const details = form.details.value.trim();
+    setError("name", !name); if (!name) ok = false;
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    setError("email", !emailOk); if (!emailOk) ok = false;
+    setError("details", !details); if (!details) ok = false;
+    return ok;
+  }
+
+  function loading(on) {
+    if (!btn) return;
+    btn.disabled = on;
+    spinner?.classList.toggle("hidden", !on);
+    if (label) label.textContent = on ? "Sending…" : "Send request";
+  }
+
+  form?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorBox.hidden = true;
+    if (!validate()) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
+
+    // No endpoint configured: show demo confirmation without sending.
+    if (!hasEndpoint) {
+      const note = document.getElementById("success-note");
+      if (note) note.innerHTML =
+        "This is a demo confirmation — no form endpoint is configured yet, so nothing was sent. Add one in <code>src/data/site.ts</code> to receive real submissions.";
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    loading(true);
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) throw new Error("bad status");
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch {
+      errorBox.hidden = false;
+    } finally {
+      loading(false);
+    }
+  });
+
+  ["name", "email", "details"].forEach((n) => {
+    form?.querySelector(`[name="${n}"]`)?.addEventListener("input", () => setError(n, false));
+  });
+</script>
