@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Projects — Qualitrim Carpentry</title>
+  <meta name="description" content="A sample of paneling, wainscoting, trim, and built-in carpentry projects across Toronto & the GTA." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- ===== HEADER (keep identical across all pages) ===== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="index.html" class="brand" aria-label="Qualitrim Carpentry home">
+        <span class="brand-name">Qualitrim</span><span class="dim">Carpentry</span>
+      </a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="projects.html" aria-current="page">Projects</a>
+        <a href="services.html">Services</a>
+      </nav>
+      <div class="header-actions">
+        <a href="quote.html" class="btn btn-dark">Get a quote
+          <svg class="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <button id="menu-btn" class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-mobile">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+    <nav id="nav-mobile" class="nav-mobile" aria-label="Mobile" hidden>
+      <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="services.html">Services</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="drafting-grid" style="opacity:0.4;"></div>
+      <div class="wrap inner">
+        <p class="dim" style="margin-bottom:1.25rem;">Selected work</p>
+        <h1 class="display" style="font-size:clamp(2.4rem,6vw,4.25rem);font-weight:800;max-width:48rem;">Finished rooms across the GTA.</h1>
+        <p class="muted" style="margin-top:1.25rem;max-width:32rem;">A sample of paneling, wainscoting, trim, and built-ins. Photos below are placeholders — real project photography drops straight in.</p>
+      </div>
+    </section>
+
+    <section class="wrap section-tight">
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button type="button" class="filter-btn" data-filter="All" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="Paneling" aria-pressed="false">Paneling</button>
+        <button type="button" class="filter-btn" data-filter="Wainscoting" aria-pressed="false">Wainscoting</button>
+        <button type="button" class="filter-btn" data-filter="Trim" aria-pressed="false">Trim</button>
+        <button type="button" class="filter-btn" data-filter="Built-ins" aria-pressed="false">Built-ins</button>
+      </div>
+
+      <!-- PLACEHOLDER projects. To add one: copy an <article> block, set
+           data-category to a filter above, and swap the <img> + text. -->
+      <div class="work-grid" id="grid">
+        <article class="project-card reveal" data-category="Paneling">
+          <figure class="plate" style="aspect-ratio:4/3;"><img src="assets/placeholder.svg" alt="Placeholder: Panelled dining room" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Panelled dining room</figcaption></figure>
+          <div class="card-head"><h2>Panelled dining room</h2><span class="dim">Paneling</span></div>
+          <p>Full-height shaker paneling with an integrated shelf line.</p><p class="dim">Toronto, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Wainscoting">
+          <figure class="plate" style="aspect-ratio:3/4;"><img src="assets/placeholder.svg" alt="Placeholder: Stair-hall wainscoting" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Stair-hall wainscoting</figcaption></figure>
+          <div class="card-head"><h2>Stair-hall wainscoting</h2><span class="dim">Wainscoting</span></div>
+          <p>Recessed-panel wainscoting carried up a turning staircase.</p><p class="dim">Oakville, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Trim">
+          <figure class="plate" style="aspect-ratio:4/3;"><img src="assets/placeholder.svg" alt="Placeholder: Craftsman window casings" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Craftsman window casings</figcaption></figure>
+          <div class="card-head"><h2>Craftsman window casings</h2><span class="dim">Trim</span></div>
+          <p>Square-stock casings and stools across a main floor.</p><p class="dim">Mississauga, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Built-ins">
+          <figure class="plate" style="aspect-ratio:4/3;"><img src="assets/placeholder.svg" alt="Placeholder: Living-room built-ins" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Living-room built-ins</figcaption></figure>
+          <div class="card-head"><h2>Living-room built-ins</h2><span class="dim">Built-ins</span></div>
+          <p>Flanking built-ins with a panelled back and crown return.</p><p class="dim">Vaughan, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Paneling">
+          <figure class="plate" style="aspect-ratio:3/4;"><img src="assets/placeholder.svg" alt="Placeholder: Board-and-batten entry" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Board-and-batten entry</figcaption></figure>
+          <div class="card-head"><h2>Board-and-batten entry</h2><span class="dim">Paneling</span></div>
+          <p>Board-and-batten feature wall with a bench and hooks.</p><p class="dim">Markham, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Trim">
+          <figure class="plate" style="aspect-ratio:4/3;"><img src="assets/placeholder.svg" alt="Placeholder: Primary-suite trim package" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Primary-suite trim package</figcaption></figure>
+          <div class="card-head"><h2>Primary-suite trim package</h2><span class="dim">Trim</span></div>
+          <p>Crown, base, and casing package through a renovated suite.</p><p class="dim">Richmond Hill, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Paneling">
+          <figure class="plate" style="aspect-ratio:4/3;"><img src="assets/placeholder.svg" alt="Placeholder: Panelled home office" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Panelled home office</figcaption></figure>
+          <div class="card-head"><h2>Panelled home office</h2><span class="dim">Paneling</span></div>
+          <p>Grid paneling behind a built-in desk and shelving.</p><p class="dim">Toronto, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Built-ins">
+          <figure class="plate" style="aspect-ratio:3/4;"><img src="assets/placeholder.svg" alt="Placeholder: Mudroom lockers" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Mudroom lockers</figcaption></figure>
+          <div class="card-head"><h2>Mudroom lockers</h2><span class="dim">Built-ins</span></div>
+          <p>Custom lockers with beadboard backs and a shiplap ceiling.</p><p class="dim">Burlington, ON</p>
+        </article>
+        <article class="project-card reveal" data-category="Wainscoting">
+          <figure class="plate" style="aspect-ratio:4/3;"><img src="assets/placeholder.svg" alt="Placeholder: Dining wainscoting" style="height:100%;width:100%;object-fit:cover;"/><figcaption class="dim">Dining wainscoting</figcaption></figure>
+          <div class="card-head"><h2>Dining wainscoting</h2><span class="dim">Wainscoting</span></div>
+          <p>Raised-panel wainscoting with a plate-rail cap.</p><p class="dim">Etobicoke, ON</p>
+        </article>
+      </div>
+      <p class="empty-note" id="empty" hidden>No projects in this category yet.</p>
+    </section>
+
+    <section class="wrap" style="padding-bottom:6rem;">
+      <div class="sheet-rule" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.25rem;padding-top:2.5rem;">
+        <p class="display" style="font-size:1.5rem;font-weight:700;max-width:28rem;color:var(--ink);">Want something like this in your home?</p>
+        <a href="quote.html" class="btn btn-primary">Get a quote</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER (keep identical across all pages) ===== -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <p class="name">Qualitrim Carpentry</p>
+        <p class="tag">Trim &amp; finish carpentry for Toronto &amp; the GTA. Measured, cut, and finished to the room.</p>
+        <a href="quote.html" class="btn btn-dark" style="margin-top:1.5rem;">Get a quote</a>
+      </div>
+      <div class="footer-col">
+        <p class="dim">Explore</p>
+        <ul>
+          <li><a class="link-underline" href="projects.html">Projects</a></li>
+          <li><a class="link-underline" href="services.html">Services</a></li>
+          <li><a class="link-underline" href="quote.html">Request a quote</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <p class="dim">Contact</p>
+        <ul>
+          <li><a class="link-underline" href="tel:0000000000">(000) 000-0000</a></li>
+          <li><a class="link-underline" href="mailto:hello@qualitrim.example">hello@qualitrim.example</a></li>
+          <li><a class="link-underline" href="https://www.instagram.com/qualitrim/" target="_blank" rel="noopener">@qualitrim</a></li>
+          <li style="padding-top:0.25rem;">Toronto &amp; the Greater Toronto Area</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="footer-bottom sheet-rule">
+        <p>&copy; <span id="year">2024</span> Qualitrim Carpentry Inc. All rights reserved.</p>
+        <p class="dim">Drawn &amp; built in the GTA</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+  <script src="js/main.js"></script>
+</body>
+</html>

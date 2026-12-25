@@ -8,9 +8,9 @@ web
 
 ## Stack
 
-Astro + Tailwind CSS (static site). Chosen by builder for a content-light
-marketing site that must be cheap to host and easy for a non-technical owner
-to update.
+Plain static HTML, CSS, and JavaScript — no build step, no framework.
+(Originally scaffolded with Astro; converted to plain HTML at the owner's
+request so files can be edited directly without tooling.)
 
 ## Users
 
