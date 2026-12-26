@@ -17,7 +17,7 @@ const stats = [
   { k: "Free", v: "Written quotes" },
 ];
 
-const scope = ["Paneling & wainscoting", "Door & window trim", "Doors", "Crown & base", "Built-ins", "Closets & shelving"];
+const scope = ["Paneling & wainscoting", "Doors", "Window trim", "Crown & base", "Built-ins", "Closets & shelving"];
 
 const Arrow = () => (
   <svg className="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">

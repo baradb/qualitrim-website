@@ -19,9 +19,10 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="wrap header-inner">
-        <Link href="/" className="brand" aria-label="Qualitrim Carpentry home">
+        <Link href="/" className="brand" aria-label="Qualitrim Carpentry Inc. home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Qualitrim Carpentry" />
+          <img src="/mark.svg" alt="" className="brand-mark" />
+          <span className="brand-name">Qualitrim Carpentry<span className="brand-inc"> Inc.</span></span>
         </Link>
 
         <nav className="nav-desktop" aria-label="Primary">
