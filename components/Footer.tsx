@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import CopyEmail from "@/components/CopyEmail";
 
 const YEAR = new Date().getFullYear();
 
@@ -30,7 +31,7 @@ export default function Footer() {
           <p className="dim">Contact</p>
           <ul>
             <li><a className="link-underline" href={site.phoneHref}>{site.phone}</a></li>
-            <li><a className="link-underline" href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><CopyEmail className="link-underline" /></li>
             <li><a className="link-underline" href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a></li>
             <li style={{ paddingTop: "0.25rem" }}>{site.serviceArea}</li>
           </ul>

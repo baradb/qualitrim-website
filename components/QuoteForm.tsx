@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { site, services } from "@/lib/site";
+import CopyEmail from "@/components/CopyEmail";
 
 type Errors = { name?: boolean; email?: boolean; details?: boolean };
 
@@ -67,7 +68,7 @@ export default function QuoteForm() {
           {successNote || (
             <>
               Thanks, we&apos;ll get back to you with next steps. In the meantime, feel free to send photos to{" "}
-              <a className="link-underline" style={{ color: "var(--ink)" }} href={`mailto:${site.email}`}>{site.email}</a>.
+              <CopyEmail className="link-underline" style={{ color: "var(--ink)" }} />.
             </>
           )}
         </p>
@@ -149,7 +150,7 @@ export default function QuoteForm() {
       {status === "error" && (
         <div className="notice" style={{ marginTop: "1.5rem" }}>
           Something went wrong sending the form. Please email us at{" "}
-          <a className="link-underline" style={{ fontWeight: 600 }} href={`mailto:${site.email}`}>{site.email}</a>.
+          <CopyEmail className="link-underline" style={{ fontWeight: 600 }} />.
         </div>
       )}
     </div>

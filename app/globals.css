@@ -104,6 +104,12 @@ p { text-wrap: pretty; }
 }
 .link-underline:hover { background-size: 100% 1px; }
 
+/* email copy button: looks like an inline link, not a button */
+.copy-email {
+  background-color: transparent; border: 0; padding: 0; margin: 0;
+  font: inherit; color: inherit; cursor: pointer; display: inline;
+}
+
 /* -------- buttons -------- */
 .btn {
   display: inline-flex; align-items: center; gap: 0.5rem;

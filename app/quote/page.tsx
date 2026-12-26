@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import QuoteForm from "@/components/QuoteForm";
+import CopyEmail from "@/components/CopyEmail";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -19,7 +20,7 @@ export default function QuotePage() {
           <p className="muted" style={{ marginTop: "1.25rem", maxWidth: "32rem" }}>
             Tell us about the space. A few photos and rough dimensions are enough to get a written quote back to you.
           </p>
-          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Free, no obligation &middot; reply in ~2 business days</span></div>
+          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Free, no obligation</span></div>
         </div>
       </section>
 
@@ -30,13 +31,10 @@ export default function QuotePage() {
           <h2>Rather talk directly?</h2>
           <dl>
             <div><dt className="dim">Phone</dt><dd><a className="link-underline" style={{ color: "var(--ink)" }} href={site.phoneHref}>{site.phone}</a></dd></div>
-            <div><dt className="dim">Email</dt><dd><a className="link-underline" style={{ color: "var(--ink)" }} href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            <div><dt className="dim">Email</dt><dd><CopyEmail className="link-underline" style={{ color: "var(--ink)" }} /></dd></div>
             <div><dt className="dim">Instagram</dt><dd><a className="link-underline" style={{ color: "var(--ink)" }} href={site.instagram} target="_blank" rel="noopener">{site.instagramHandle}</a></dd></div>
             <div><dt className="dim">Service area</dt><dd className="muted">{site.serviceArea}</dd></div>
           </dl>
-          <div className="sheet-rule dim" style={{ marginTop: "1.5rem", paddingTop: "1.25rem" }}>
-            Typical reply within a couple of business days.
-          </div>
         </aside>
       </section>
     </>
