@@ -11,9 +11,9 @@ export const site = {
   serviceArea: "Toronto & the Greater Toronto Area",
   instagram: "https://www.instagram.com/qualitrim/",
   instagramHandle: "@qualitrim",
-  // PLACEHOLDER — paste a Formspree ("https://formspree.io/f/xxxx") or Netlify
+  // PLACEHOLDER: paste a Formspree ("https://formspree.io/f/xxxx") or Netlify
   // endpoint. Empty string = the quote form shows a demo confirmation only.
-  quoteFormEndpoint: "",
+  quoteFormEndpoint: "https://formspree.io/f/mqpbwbqy",
 } as const;
 
 export type Service = {
@@ -44,7 +44,7 @@ export type Project = {
 
 export const projectCategories = ["All", "Paneling", "Wainscoting", "Trim", "Built-ins"] as const;
 
-// PLACEHOLDER projects — replace titles, locations, and photos with real work.
+// PLACEHOLDER projects: replace titles, locations, and photos with real work.
 export const projects: Project[] = [
   { slug: "p1", title: "Panelled dining room", category: "Paneling", location: "Toronto, ON", summary: "Full-height shaker paneling with an integrated shelf line.", ratio: "4 / 3" },
   { slug: "p2", title: "Stair-hall wainscoting", category: "Wainscoting", location: "Oakville, ON", summary: "Recessed-panel wainscoting carried up a turning staircase.", ratio: "3 / 4" },

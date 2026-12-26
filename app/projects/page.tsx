@@ -3,7 +3,7 @@ import Link from "next/link";
 import ProjectGallery from "@/components/ProjectGallery";
 
 export const metadata: Metadata = {
-  title: "Projects — Qualitrim Carpentry",
+  title: "Projects | Qualitrim Carpentry",
   description: "A sample of paneling, wainscoting, trim, and built-in carpentry projects across Toronto & the GTA.",
 };
 
@@ -18,7 +18,7 @@ export default function ProjectsPage() {
             Finished rooms across the <span style={{ color: "var(--brick)" }}>GTA.</span>
           </h1>
           <p className="muted" style={{ marginTop: "1.25rem", maxWidth: "32rem" }}>
-            A sample of paneling, wainscoting, trim, and built-ins. Photos below are placeholders — real
+            A sample of paneling, wainscoting, trim, and built-ins. Photos below are placeholders. Real
             project photography drops straight in.
           </p>
         </div>

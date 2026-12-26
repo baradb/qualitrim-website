@@ -3,7 +3,7 @@ import QuoteForm from "@/components/QuoteForm";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Get a quote — Qualitrim Carpentry",
+  title: "Get a quote | Qualitrim Carpentry",
   description: "Request a free, no-obligation quote for trim & finish carpentry across Toronto & the GTA.",
 };
 

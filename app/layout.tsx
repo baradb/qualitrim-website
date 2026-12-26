@@ -5,11 +5,11 @@ import Footer from "@/components/Footer";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.tagline}`,
+  title: `${site.name} | ${site.tagline}`,
   description: `${site.legalName}: custom carpentry, wall paneling, wainscoting, and door & window trim for ${site.serviceArea}.`,
   icons: { icon: "/favicon.svg" },
   openGraph: {
-    title: `${site.name} — ${site.tagline}`,
+    title: `${site.name} | ${site.tagline}`,
     description: "Wall paneling, wainscoting, trim, and custom millwork across Toronto & the GTA.",
     type: "website",
   },

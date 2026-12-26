@@ -1,5 +1,5 @@
 /* Placeholder "photo plate". Swap for a real <img>/<Image> later.
-   PLACEHOLDER — replace with the owner's project photography. */
+   PLACEHOLDER: replace with the owner's project photography. */
 export default function Placeholder({
   label = "Project photo",
   ratio = "4 / 3",

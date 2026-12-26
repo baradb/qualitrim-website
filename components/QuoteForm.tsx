@@ -34,7 +34,7 @@ export default function QuoteForm() {
     }
     if (!hasEndpoint) {
       setSuccessNote(
-        "This is a demo confirmation — no form endpoint is configured yet, so nothing was sent. Add one in lib/site.ts (quoteFormEndpoint) to receive real submissions."
+        "This is a demo confirmation. No form endpoint is configured yet, so nothing was sent. Add one in lib/site.ts (quoteFormEndpoint) to receive real submissions."
       );
       setStatus("success");
       return;
@@ -66,7 +66,7 @@ export default function QuoteForm() {
         <p>
           {successNote || (
             <>
-              Thanks — we&apos;ll get back to you with next steps. In the meantime, feel free to send photos to{" "}
+              Thanks, we&apos;ll get back to you with next steps. In the meantime, feel free to send photos to{" "}
               <a className="link-underline" style={{ color: "var(--ink)" }} href={`mailto:${site.email}`}>{site.email}</a>.
             </>
           )}

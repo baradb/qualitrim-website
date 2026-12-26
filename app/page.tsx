@@ -6,7 +6,7 @@ import { services, projects } from "@/lib/site";
 
 const steps = [
   { t: "Walk the space", d: "We measure the room and talk through what you want the finished trim to do." },
-  { t: "Draw & quote", d: "You get a clear scope and a written quote — profiles, materials, and timeline." },
+  { t: "Draw & quote", d: "You get a clear scope and a written quote. Profiles, materials, and timeline." },
   { t: "Cut & finish", d: "We install clean, tight work and leave the site the way we found it." },
 ];
 
@@ -67,10 +67,10 @@ export default function Home() {
       <section className="wrap section">
         <div className="intro-grid">
           <Reveal>
-            <h2 className="h2 h2-marked">The detail work a renovation lives or dies on.</h2>
+            <h2 className="h2 h2-marked">The details make the room.</h2>
             <p>
               Trim is the last thing installed and the first thing people notice. Qualitrim does the finish
-              work — the panelling, casings, and mouldings that make a room feel built rather than furnished.
+              work: the panelling, casings, and mouldings that make a room feel built rather than furnished.
             </p>
           </Reveal>
           <Reveal>

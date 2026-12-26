@@ -6,13 +6,13 @@ import Reveal from "@/components/Reveal";
 import { services } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Services — Qualitrim Carpentry",
+  title: "Services | Qualitrim Carpentry",
   description: "Trim & finish carpentry services: wall paneling, wainscoting, door & window trim, crown & baseboard, built-ins, and custom millwork.",
 };
 
 const how: [string, string][] = [
   ["Measured, not guessed", "Every profile and reveal is sized to the room, so returns and mitres actually line up."],
-  ["Coped, not caulked", "Inside corners are coped and outside corners mitred — joints that hold, not a bead of filler."],
+  ["Coped, not caulked", "Inside corners are coped and outside corners mitred. Joints that hold, not a bead of filler."],
   ["Clean site", "Dust contained, offcuts hauled out, and the room left ready for paint or move-in."],
 ];
 
