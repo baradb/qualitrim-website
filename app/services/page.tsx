@@ -28,7 +28,7 @@ export default function ServicesPage() {
           <p className="muted" style={{ marginTop: "1.25rem", maxWidth: "32rem" }}>
             One trade, done properly. If it&apos;s the finished woodwork in a room, it&apos;s what we do all day.
           </p>
-          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Six core services</span></div>
+          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Finish &amp; general carpentry</span></div>
         </div>
       </section>
 

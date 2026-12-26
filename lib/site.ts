@@ -25,12 +25,14 @@ export type Service = {
 };
 
 export const services: Service[] = [
-  { slug: "wall-paneling", title: "Wall paneling", blurb: "Panelled walls and feature walls that turn a flat room into a finished one.", detail: "Flat-stock, shaker, and board-and-batten paneling, measured and fit to the room.", profile: 1 },
-  { slug: "wainscoting", title: "Wainscoting", blurb: "Raised and recessed wainscoting sized to the room, not to a kit.", detail: "Chair-rail height set to the space; mitres and returns cut clean.", profile: 2 },
+  { slug: "paneling-wainscoting", title: "Wall paneling & wainscoting", blurb: "Panelled walls, feature walls, and wainscoting sized to the room, not to a kit.", detail: "Flat-stock, shaker, raised, and board-and-batten, measured and fit to the space.", profile: 1 },
   { slug: "door-window-trim", title: "Door & window trim", blurb: "Casings, jambs, and sills with tight joints and a finished edge.", detail: "Craftsman, colonial, or square-stock casings to match the house.", profile: 3 },
-  { slug: "custom-carpentry", title: "Custom carpentry", blurb: "Built-ins, mantels, and millwork made to measure for the space.", detail: "Shelving, cabinetry surrounds, and one-off pieces drawn to fit.", profile: 1 },
-  { slug: "crown-base", title: "Crown & baseboard", blurb: "Crown moulding and baseboard that carry a clean line around the room.", detail: "Coped inside corners, mitred outside corners, no caulk standing in for a cut.", profile: 2 },
-  { slug: "stairs-railings", title: "Stairs & railings", blurb: "Stair trim, skirt boards, and railing details finished to match.", detail: "Skirts, risers, and newel details integrated with the rest of the trim.", profile: 3 },
+  { slug: "doors", title: "Doors, prepped & installed", blurb: "Custom and standard doors prepared, hung, and trimmed out.", detail: "We prep the door, install it, and case it so it swings true and finishes clean.", profile: 2 },
+  { slug: "crown-base", title: "Crown, base & molding", blurb: "Crown, baseboard, shoe molding, and molding panels with a clean line around the room.", detail: "Coped inside corners, mitred outside corners, no caulk standing in for a cut.", profile: 2 },
+  { slug: "built-ins-cabinetry", title: "Built-ins & cabinetry", blurb: "Built-in cabinets, mantels, and general carpentry and cabinetry made to measure.", detail: "Cabinetry surrounds and one-off pieces drawn to fit the space.", profile: 1 },
+  { slug: "closets-shelving", title: "Closets, shelving & storage", blurb: "Custom closets, shelving, and storage designed, built, installed, and repaired.", detail: "Closet design and construction, plus shelving and storage repair.", profile: 3 },
+  { slug: "stairs", title: "Stair trim", blurb: "Stair trim, skirt boards, and railing details finished to match the room.", detail: "Skirts, risers, and newel details integrated with the rest of the trim.", profile: 3 },
+  { slug: "ceilings-beams", title: "Wood ceilings & beams", blurb: "Coffered ceilings, plank ceilings, and decorative beams.", detail: "Wood ceiling detail and beam work built and finished on site.", profile: 1 },
 ];
 
 export type Project = {

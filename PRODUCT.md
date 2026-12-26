@@ -42,8 +42,10 @@ evaluating finished-work photos before deciding to reach out.
 - Static site, no backend. Quote form posts to a third-party form service
   (endpoint to be supplied by owner).
 - No booking, payments, accounts, or CMS.
-- Services (confirmed from Instagram bio): custom carpentry, wall paneling,
-  wainscoting, door and window trim.
+- Services (from Google Business listing): wall paneling & wainscoting;
+  door & window trim; doors (prep, install, trim); crown, base & molding;
+  built-ins & cabinetry; closets, shelving & storage (build + repair);
+  stair trim; wood ceilings & beams; finish & general carpentry.
 
 ## Brand Commitments
 

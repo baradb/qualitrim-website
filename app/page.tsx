@@ -17,7 +17,7 @@ const stats = [
   { k: "Free", v: "Written quotes" },
 ];
 
-const scope = ["Paneling", "Wainscoting", "Door & window trim", "Crown & base", "Built-ins", "Custom millwork"];
+const scope = ["Paneling & wainscoting", "Door & window trim", "Doors", "Crown & base", "Built-ins", "Closets & shelving"];
 
 const Arrow = () => (
   <svg className="btn-arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -91,7 +91,7 @@ export default function Home() {
             <Link href="/services" className="link-underline muted" style={{ fontSize: "0.875rem", fontWeight: 500 }}>All services</Link>
           </div>
           <div className="svc-grid">
-            {services.map((s) => (
+            {services.slice(0, 6).map((s) => (
               <article key={s.slug}>
                 <MouldingProfile variant={s.profile} className="profile" />
                 <h3>{s.title}</h3>
