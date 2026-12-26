@@ -181,9 +181,57 @@ p { text-wrap: pretty; }
 .section-tight { padding-block: 3rem; }
 .relative { position: relative; }
 .on-top { position: relative; z-index: 1; }
-.page-head { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
-.page-head .inner { position: relative; padding-top: 4rem; padding-bottom: 3rem; }
+/* page-head: a drawing-sheet "title block" */
+.page-head {
+  position: relative; border-bottom: 1px solid var(--line); overflow: hidden;
+  background:
+    linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+}
+.page-head .inner { position: relative; padding-top: 4.5rem; padding-bottom: 3.25rem; }
+/* the label reads as a sheet reference: mono, with a lead-in rule + corner tick */
+.page-head .dim {
+  display: inline-flex; align-items: center; gap: 0.6rem; color: var(--brick);
+  margin-bottom: 1.25rem;
+}
+.page-head .dim::before {
+  content: ""; width: 1.75rem; height: 2px; background: var(--brick);
+  display: inline-block;
+}
+/* measured rule under the title, like a dimension line */
+.page-head .sheet-dim {
+  display: flex; align-items: center; gap: 0.75rem; margin-top: 1.5rem;
+  color: var(--steel-label); font-family: var(--font-mono); font-size: 0.72rem;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.page-head .sheet-dim .line { height: 1px; flex: 1; background: var(--line); max-width: 8rem; }
+.page-head .sheet-dim .tick { width: 1px; height: 8px; background: var(--line); }
+/* registration corner ticks on the whole sheet */
+.page-head::before, .page-head::after {
+  content: ""; position: absolute; width: 14px; height: 14px; z-index: 1;
+  border-color: var(--brick); border-style: solid; opacity: 0.6;
+}
+.page-head::before { top: 1.25rem; left: 1.25rem; border-width: 2px 0 0 2px; }
+.page-head::after { bottom: 1.25rem; right: 1.25rem; border-width: 0 2px 2px 0; }
 
+/* ---- page entrance (replays on every route change via template.tsx) ---- */
+.page-enter { animation: page-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+/* the page-head content lifts in a touch after the page, for a layered feel */
+.page-enter .page-head .inner > * { animation: head-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.page-enter .page-head .inner > *:nth-child(1) { animation-delay: 0.05s; }
+.page-enter .page-head .inner > *:nth-child(2) { animation-delay: 0.12s; }
+.page-enter .page-head .inner > *:nth-child(3) { animation-delay: 0.19s; }
+.page-enter .page-head .inner > *:nth-child(4) { animation-delay: 0.26s; }
+@keyframes head-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter, .page-enter .page-head .inner > * { animation: none; }
+}
 .hero {
   position: relative; border-bottom: 1px solid var(--line); overflow: hidden;
 }

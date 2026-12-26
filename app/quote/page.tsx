@@ -13,13 +13,13 @@ export default function QuotePage() {
       <section className="page-head">
         <div className="drafting-grid" style={{ opacity: 0.4 }} />
         <div className="wrap inner">
-          <p className="dim" style={{ marginBottom: "1.25rem" }}>Free, no obligation</p>
           <h1 className="display" style={{ fontSize: "clamp(2.4rem,6vw,4.25rem)", fontWeight: 800, maxWidth: "48rem" }}>
             Request a <span style={{ color: "var(--brick)" }}>quote.</span>
           </h1>
           <p className="muted" style={{ marginTop: "1.25rem", maxWidth: "32rem" }}>
             Tell us about the space. A few photos and rough dimensions are enough to get a written quote back to you.
           </p>
+          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Free, no obligation &middot; reply in ~2 business days</span></div>
         </div>
       </section>
 

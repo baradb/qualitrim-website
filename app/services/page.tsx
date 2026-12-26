@@ -22,13 +22,13 @@ export default function ServicesPage() {
       <section className="page-head">
         <div className="drafting-grid" style={{ opacity: 0.4 }} />
         <div className="wrap inner">
-          <p className="dim" style={{ marginBottom: "1.25rem" }}>What we do</p>
           <h1 className="display" style={{ fontSize: "clamp(2.4rem,6vw,4.25rem)", fontWeight: 800, maxWidth: "48rem" }}>
             Trim &amp; finish carpentry, <span style={{ color: "var(--brick)" }}>start to finish.</span>
           </h1>
           <p className="muted" style={{ marginTop: "1.25rem", maxWidth: "32rem" }}>
             One trade, done properly. If it&apos;s the finished woodwork in a room, it&apos;s what we do all day.
           </p>
+          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Six core services</span></div>
         </div>
       </section>
 

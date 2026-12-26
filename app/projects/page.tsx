@@ -13,7 +13,6 @@ export default function ProjectsPage() {
       <section className="page-head">
         <div className="drafting-grid" style={{ opacity: 0.4 }} />
         <div className="wrap inner">
-          <p className="dim" style={{ marginBottom: "1.25rem" }}>Selected work</p>
           <h1 className="display" style={{ fontSize: "clamp(2.4rem,6vw,4.25rem)", fontWeight: 800, maxWidth: "48rem" }}>
             Finished rooms across the <span style={{ color: "var(--brick)" }}>GTA.</span>
           </h1>
@@ -21,6 +20,7 @@ export default function ProjectsPage() {
             A sample of paneling, wainscoting, trim, and built-ins. Photos below are placeholders. Real
             project photography drops straight in.
           </p>
+          <div className="sheet-dim"><span className="tick" /><span className="line" /><span>Selected work &middot; Toronto &amp; GTA</span></div>
         </div>
       </section>
 
