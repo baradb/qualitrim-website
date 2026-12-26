@@ -21,7 +21,8 @@ export default function Header() {
       <div className="wrap header-inner">
         <Link href="/" className="brand" aria-label="Qualitrim Carpentry Inc. home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Qualitrim Carpentry Inc." className="brand-logo" />
+          <img src="/logo.png" alt="" className="brand-logo" />
+          <span className="brand-name">Qualitrim Carpentry Inc.</span>
         </Link>
 
         <nav className="nav-desktop" aria-label="Primary">
