@@ -5,9 +5,9 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 
 const nav = [
-  { href: "/", label: "Home", index: "01" },
-  { href: "/projects", label: "Projects", index: "02" },
-  { href: "/services", label: "Services", index: "03" },
+  { href: "/", label: "Home" },
+  { href: "/projects", label: "Projects" },
+  { href: "/services", label: "Services" },
 ];
 
 export default function Header() {
@@ -26,7 +26,7 @@ export default function Header() {
 
         <nav className="nav-desktop" aria-label="Primary">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} data-index={item.index} aria-current={isActive(item.href) ? "page" : undefined}>
+            <Link key={item.href} href={item.href} aria-current={isActive(item.href) ? "page" : undefined}>
               {item.label}
             </Link>
           ))}
