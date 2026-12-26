@@ -157,14 +157,9 @@ p { text-wrap: pretty; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; height: 4rem; }
 .site-header .header-inner { height: 4.75rem; }
-.brand { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
-.brand-mark { height: 2.1rem; width: 2.1rem; display: block; }
-.brand-name { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
-/* drop the "Inc." and tighten on small screens so the header never crowds */
-@media (max-width: 420px) {
-  .brand-inc { display: none; }
-  .brand-name { font-size: 1rem; }
-}
+.brand { display: flex; align-items: center; text-decoration: none; }
+.brand-logo { height: 3rem; width: auto; display: block; }
+@media (max-width: 420px) { .brand-logo { height: 2.5rem; } }
 .nav-desktop { display: none; align-items: center; gap: 2rem; }
 .nav-desktop a {
   position: relative; font-family: var(--font-mono); font-size: 0.82rem;

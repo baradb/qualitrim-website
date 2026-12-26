@@ -7,7 +7,14 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: `${site.name} | ${site.tagline}`,
   description: `${site.legalName}: custom carpentry, wall paneling, wainscoting, and door & window trim for ${site.serviceArea}.`,
-  icons: { icon: "/favicon.svg" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { url: "/favicon-512.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: "/favicon-180.png",
+  },
   openGraph: {
     title: `${site.name} | ${site.tagline}`,
     description: "Wall paneling, wainscoting, trim, and custom millwork across Toronto & the GTA.",
