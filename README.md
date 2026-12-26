@@ -1,58 +1,59 @@
 # Qualitrim Carpentry — website
 
 Marketing site for Qualitrim Carpentry Inc. (trim & finish carpentry, Toronto / GTA).
-Plain static HTML, CSS, and JavaScript — **no build step, no dependencies.**
+Built with **Next.js (App Router) + React + TypeScript + Tailwind CSS**.
 
 ## Run it
 
-Just open `index.html` in a browser. (Or, to test links cleanly, run any
-static server, e.g. `python3 -m http.server` and visit the printed URL.)
+```bash
+npm install
+npm run dev      # local dev at http://localhost:3000
+npm run build    # production build
+npm start        # serve the production build
+```
 
 ## File layout
 
 ```
-index.html        Home
-projects.html     Project gallery (filterable)
-services.html     Services
-quote.html        Request-a-quote form
-css/style.css     All styling (edit tokens at the top to retune colors/fonts)
-js/main.js        Nav, scroll reveals, project filter, quote form
-assets/           Favicon + placeholder image (drop real photos here)
+app/
+  layout.tsx         Root layout (header, footer, metadata, fonts)
+  page.tsx           Home
+  projects/page.tsx  Project gallery
+  services/page.tsx  Services
+  quote/page.tsx     Request-a-quote form
+  globals.css        All styling + design tokens (edit :root to retune)
+components/
+  Header.tsx         Nav + mobile menu (one place — no more per-page copies)
+  Footer.tsx         Footer
+  QuoteForm.tsx      Quote form with validation + states (client)
+  ProjectGallery.tsx Filterable project grid (client)
+  Placeholder.tsx    Placeholder photo plate
+  MouldingProfile.tsx  Moulding-profile line art
+  Reveal.tsx         Scroll-reveal wrapper (client)
+lib/site.ts          Contact details, services, projects (edit here)
+public/              logo.png, placeholder.svg, favicon.svg
 ```
 
 ## What to replace (the placeholders)
 
-Everything marked `PLACEHOLDER` in the HTML is safe to edit.
-
-1. **Contact details** — phone, email, Instagram. These appear in the footer
-   of every page (`index/projects/services/quote.html`) and in the quote page's
-   contact sidebar. Search for `(000) 000-0000` and `hello@qualitrim.example`
-   and replace each. (The footer is copied into each page, so update all four —
-   that's the trade-off of plain HTML.)
-2. **Quote form endpoint** — open `js/main.js` and set `SITE.quoteFormEndpoint`
-   to a form URL from [Formspree](https://formspree.io) or
-   [Netlify Forms](https://docs.netlify.com/forms/setup/). Until it's set, the
-   form shows a demo confirmation (sends nothing) and a setup banner on the
-   quote page — both disappear once the endpoint is filled in.
-3. **Project photos** — in `index.html` and `projects.html`, each project is a
-   `<figure class="plate">`. Replace `<img src="assets/placeholder.svg" …>`
-   with your real photo (`<img src="assets/my-photo.jpg" alt="…">`). Drop the
-   image files in `assets/`.
-4. **Add / remove projects** — in `projects.html`, copy an
-   `<article class="project-card" data-category="…">` block, set its
-   `data-category` to one of the filter buttons, and edit the text.
-5. **Copy** — headings and body text are written directly in the HTML.
+1. **Contact details** — `lib/site.ts` (`phone`, `email`, `instagram`, etc.).
+   Changed in one place, used across every page.
+2. **Quote form endpoint** — `lib/site.ts` → `quoteFormEndpoint`. Paste a URL
+   from [Formspree](https://formspree.io) or [Netlify Forms](https://docs.netlify.com/forms/setup/).
+   Until set, the form shows a demo confirmation (sends nothing) and a setup
+   banner — both disappear once the endpoint is filled in.
+3. **Projects** — `lib/site.ts` → `projects[]` (titles, categories, locations).
+4. **Project photos** — replace `components/Placeholder.tsx` usages with a real
+   image. Drop photos in `public/` and use `<img src="/your-photo.jpg" …>` or
+   Next's `<Image>`.
+5. **Services / copy** — `lib/site.ts` → `services[]`, and page copy in `app/`.
 
 ## Retuning the look
 
-Colors and fonts are CSS variables at the top of `css/style.css` (`:root`).
-Change them in one place and the whole site follows. Visual decisions are
-documented in `DESIGN.md`; product facts in `PRODUCT.md`.
+Colors and fonts are CSS variables at the top of `app/globals.css` (`:root`).
+Visual decisions live in `DESIGN.md`; product facts in `PRODUCT.md`.
 
 ## Deploy
 
-It's a plain static site, so any host works with zero config:
-
-- **Vercel** — import the repo; no framework/build settings needed (it just
-  serves the files). Every push to `main` redeploys.
-- Netlify, Cloudflare Pages, GitHub Pages — all work the same way.
+Vercel auto-detects Next.js — no configuration needed. Connect the GitHub repo
+(`baradb/qualitrim-website`) and every push to `main` redeploys.

@@ -8,9 +8,9 @@ web
 
 ## Stack
 
-Plain static HTML, CSS, and JavaScript — no build step, no framework.
-(Originally scaffolded with Astro; converted to plain HTML at the owner's
-request so files can be edited directly without tooling.)
+Next.js (App Router) + React + TypeScript + Tailwind CSS. Static-rendered.
+(Originally Astro, briefly plain HTML, then moved to Next.js at the owner's
+request for the React/TypeScript stack.)
 
 ## Users
 
